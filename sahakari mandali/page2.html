@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Loan Profile</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+    body { background-color:#f5f8ff; min-height:100vh; display:flex; justify-content:center; padding:20px 10px; }
+    .profile-container { width:90%; max-width:1000px; background:white; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1); overflow:hidden; padding-bottom:30px; }
+
+    .header { background: linear-gradient(135deg,#0048ff,#8bb3ff); color:white; text-align:center; padding:50px 20px 80px; position:relative; }
+    .profile-pic { width:120px; height:120px; border-radius:50%; border:5px solid white; object-fit:cover; position:absolute; left:50%; bottom:-60px; transform:translateX(-50%); background-color:#fff; box-shadow:0 4px 10px rgba(0,0,0,0.2); }
+
+    .profile-info { text-align:center; padding:80px 20px 30px; }
+    .profile-info h2 { color:#333; margin-bottom:8px; font-size:22px; }
+    .profile-info p { color:#555; font-size:15px; margin:4px 0; }
+
+    .loan-details { margin:20px; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; min-width:900px; }
+    th, td { padding:12px; text-align:center; border-bottom:1px solid #ccc; word-wrap:break-word; }
+    th { background-color:#eaf1ff; color:#333; }
+    .paid { color:green; font-weight:600; }
+    .unpaid { color:red; font-weight:600; }
+    tr:hover { background-color:#f8fbff; }
+
+    footer { text-align:center; padding:15px; background-color:#001b63; color:white; font-size:14px; border-top:4px solid #3367ff; margin-top:20px; }
+
+    @media (max-width:768px){ .profile-container{width:95%;} .profile-pic{width:90px;height:90px;bottom:-45px;} table{font-size:13px;} }
+  </style>
+</head>
+<body>
+  <div class="profile-container">
+    <div class="header">
+      <h2>Loan Account Profile</h2>
+      <img src="https://via.placeholder.com/120" class="profile-pic" alt="Profile Picture" />
+    </div>
+
+    <div class="profile-info">
+      <h2>User Name</h2>
+      <p><strong>Contact:</strong> 0000000000</p>
+      <p><strong>Email:</strong> user@example.com</p>
+    </div>
+
+    <div class="loan-details">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Amount</th>
+            <th>Rate (%)</th>
+            <th>Years</th>
+            <th>Simple Interest</th>
+            <th>Compound Interest</th>
+            <th>EMI</th>
+            <th>Joining Date</th>
+            <th>Monthly Savings</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="loanTable">
+          <!-- Admin will add loan data here -->
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      © 2025 Bank Loan Management | All Rights Reserved
+    </footer>
+  </div>
+</body>
+</html>

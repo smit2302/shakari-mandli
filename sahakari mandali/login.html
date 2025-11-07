@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Log In</h1>
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+       
+
+        <button onclick="login()">Log In</button>
+        <br><br>
+        <a href="signup.html">Sign Up</a> |
+        <a href="forgot.html">Forgot Password?</a>
+    </div>
+
+    <script>
+        function login() {
+            const username = document.getElementById("user").value.trim();
+            const password = document.getElementById("pass").value.trim();
+
+            // Validation checks
+            if (username === "" || password === "") {
+                alert("Please fill in all fields!");
+                return;
+            }
+
+           
+
+            // Store details in localStorage
+            localStorage.setItem("username", username);
+            localStorage.setItem("password", password);
+           
+
+            alert("Login details saved successfully!");
+
+            // Clear inputs
+            document.getElementById("user").value = "";
+            document.getElementById("pass").value = "";
+            
+
+            // Redirect to next page after success
+            window.location.href = "page2.html";
+        }
+    </script>
+</body>
+</html>

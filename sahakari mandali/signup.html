@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      width: 340px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    input:focus {
+      border-color: #4f73ff;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 6px;
+      background-color: #4f73ff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #355cff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Sign Up</h1>
+
+    <input type="text" id="fname" placeholder="Full Name">
+    <input type="text" id="user" placeholder="Username">
+    <input type="password" id="pass" placeholder="Create Password">
+    <input type="password" id="confirm" placeholder="Confirm Password">
+
+    <button onclick="signup()">Sign Up</button>
+  </div>
+
+  <script>
+    function signup() {
+      const fullname = document.getElementById("fname").value.trim();
+      const username = document.getElementById("user").value.trim();
+      const pass = document.getElementById("pass").value;
+      const conf = document.getElementById("confirm").value;
+
+      if (!fullname || !username || !pass || !conf) {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      if (pass !== conf) {
+        alert("Passwords do not match! Try again.");
+        return;
+      }
+
+      // Save to localStorage
+      const userData = { fullname, username, password: pass };
+      localStorage.setItem("userData", JSON.stringify(userData));
+
+      alert("Sign Up Successful 🎉");
+
+      // Clear inputs after signup
+      document.getElementById("fname").value = "";
+      document.getElementById("user").value = "";
+      document.getElementById("pass").value = "";
+      document.getElementById("confirm").value = "";
+    }
+  </script>
+</body>
+</html>

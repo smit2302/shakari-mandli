@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Society Gallery</title>
+<style>
+    body { font-family: Arial; background: #f5f5f5; padding: 20px; }
+    h2 { text-align: center; margin-bottom: 30px; }
+    #gallery { display: flex; flex-direction: column; gap: 20px; max-width: 600px; margin: auto; }
+    .post { background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .post img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 10px; }
+    .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 5px; }
+    .actions button { background: none; border: none; cursor: pointer; font-size: 16px; }
+    .likes { margin-top: 5px; font-weight: bold; }
+    .comments { margin-top: 10px; }
+    .comments input { width: 100%; padding: 5px; box-sizing: border-box; }
+    .comments button { margin-top: 5px; width: 100%; padding: 5px; background-color: #2463e2; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    .comment-list { margin-top: 10px; font-size: 14px; }
+    .comment-list div { padding: 2px 0; border-bottom: 1px solid #eee; }
+</style>
+</head>
+<body>
+
+<h2>Society Gallery</h2>
+
+
+<div class="container">
+
+    <div id="gallery">
+    <!-- Posts will appear here -->
+</div>
+
+
+</div>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client - Posts with Likes & Comments</title>
+<style>
+    body { font-family: Arial; padding: 20px; background: #f0f0f0; }
+    .post { background: white; padding: 15px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .post img { width: 100%; border-radius: 10px; }
+    .post-info { display: flex; justify-content: space-between; margin-top: 10px; }
+    .comments { margin-top: 10px; background: #f9f9f9; padding: 10px; border-radius: 5px; }
+    .comment, .reply { margin-bottom: 5px; }
+    .reply { margin-left: 20px; font-size: 0.9em; color: #555; }
+    .user { font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Posts</h2>
+<div id="postsContainer"></div>
+
+<script>
+// Example current user
+const currentUser = { name: "Smit", profile: "https://via.placeholder.com/20" };
+
+// Fetch posts from localStorage
+let posts = JSON.parse(localStorage.getItem('posts')) || [];
+const container = document.getElementById('postsContainer');
+
+function renderPosts() {
+    container.innerHTML = '';
+    posts.forEach((post, index) => {
+        const postDiv = document.createElement('div');
+        postDiv.className = 'post';
+
+        // Likes display
+        const likesList = post.likesUsers ? post.likesUsers.map(u => u.name).join(", ") : "";
+
+        postDiv.innerHTML = `
+            <img src="${post.src}" alt="Post Image">
+            <p>${post.caption}</p>
+            <div class="post-info">
+                <span>❤️ Likes: ${post.likes} (${likesList})</span>
+                <span>💬 Comments: ${post.comments.length}</span>
+            </div>
+            <div class="comments">
+                ${post.comments.map(c => `
+                    <div class="comment">
+                        <span class="user">${c.user.name}</span>: ${c.text}
+                        ${c.replies ? c.replies.map(r => `<div class="reply"><span class="user">${r.user.name}</span>: ${r.text}</div>`).join('') : ''}
+                    </div>
+                `).join('')}
+            </div>
+        `;
+
+        container.appendChild(postDiv);
+    });
+}
+
+// Render on page load
+renderPosts();
+</script>
+
+</body>
+</html>
+
+
+</body>
+</html>
